@@ -1,0 +1,29 @@
+[project]
+name = "solana-research-mcp"
+version = "1.0.0"
+description = "Local, read-only Solana forensics and B strategy replay"
+requires-python = ">=3.10"
+dependencies = ["mcp>=1.12,<2", "duckdb>=1.2,<2", "httpx>=0.27,<1", "base58>=2.1,<3", "openpyxl>=3.1,<4"]
+
+[project.optional-dependencies]
+monthly = ["based58", "protobuf>=5", "zstandard", "orjson", "cbor2"]
+test = ["pytest>=8,<10", "ruff>=0.11"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["arb*"]
+
+[project.scripts]
+solana-research = "arb.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]

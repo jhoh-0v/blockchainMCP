@@ -1,0 +1,8 @@
+{
+  "wallet": "mriya",
+  "mode": "monthly",
+  "start": "2026-11-30",
+  "end": "2026-12-30",
+  "withdrawal_share": 0.5,
+  "costs_krw": 200000
+}

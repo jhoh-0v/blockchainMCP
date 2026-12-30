@@ -1,0 +1,629 @@
+{
+  "replay": {
+    "trigger": {
+      "slot": 481573110,
+      "index": 10,
+      "entry": 9,
+      "signature": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+      "payer": "6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP",
+      "kind": "swap",
+      "fee_lamports": 11689,
+      "payer_liquid_delta_lamports": -2510024629232,
+      "venues": [
+        "pump"
+      ]
+    },
+    "mint": "Qs37PWxDELar6hguZk5yo7Tp1rmaPUrxbZ9b2U6pump",
+    "prior_transactions": 4719,
+    "prior_slots": 10,
+    "requested_slots": 10,
+    "full_lookback": true,
+    "positive_source_pools": 3,
+    "v19_detected": 1,
+    "extended_detected": 3,
+    "observed_prior_pairs": 2,
+    "routes": [
+      {
+        "slot": 481573110,
+        "index": 11,
+        "entry": 9,
+        "signature": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+        "payer": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+        "kind": "cycle",
+        "fee_lamports": 25000005000,
+        "payer_liquid_delta_lamports": 476903791474,
+        "venues": [
+          "dlmm",
+          "pump"
+        ],
+        "buy_pool": "DEynDmZksQJKk7kgeEeBv1ncjmyRuFbJokSZUfNFzXF2",
+        "known_to_graph": false,
+        "v19_pass": false,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 0,
+        "self_funding_proxy_lamports": 31281843844,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "route_unknown",
+          "vault_candidate_only",
+          "entry_too_early"
+        ]
+      },
+      {
+        "slot": 481573110,
+        "index": 18,
+        "entry": 16,
+        "signature": "4D2fqdB5AFuZYXrvopYhQDEhRzyFjK36r3yxcvyZm2B9X466TBamwdMNf5kWJvALqsxRb6BB8yPmyZVsoHJiAMad",
+        "payer": "4pSHYthWmXkcVvRAaTi3ggY1KRKUtBxR8V4rNHimks4N",
+        "kind": "cycle",
+        "fee_lamports": 5460,
+        "payer_liquid_delta_lamports": 208223727587,
+        "venues": [
+          "pro",
+          "pump"
+        ],
+        "buy_pool": "HSVdckaXPt8mtKj2KF5iZDkzCii7S1FfKUEeNvXyZ5rC",
+        "known_to_graph": true,
+        "v19_pass": true,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 7,
+        "self_funding_proxy_lamports": 2933125222,
+        "exit_quote_verified": true,
+        "diagnostics": []
+      },
+      {
+        "slot": 481573110,
+        "index": 48,
+        "entry": 41,
+        "signature": "4nHrAtwQazqkQpHB5KwYbhyGpKqtMVDYMg6Nm6DRwN461q6wiuHS9zARU3fasF8sWJAFW7QtD81fuCbuWbJEoLjq",
+        "payer": "Fdw1aBaCaocZvGg6KeQbgUcL8hNoY3bpmqrRGSq4VNnc",
+        "kind": "cycle",
+        "fee_lamports": 14213,
+        "payer_liquid_delta_lamports": 525926605,
+        "venues": [
+          "pro",
+          "pump"
+        ],
+        "buy_pool": "HSVdckaXPt8mtKj2KF5iZDkzCii7S1FfKUEeNvXyZ5rC",
+        "known_to_graph": true,
+        "v19_pass": true,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 32,
+        "self_funding_proxy_lamports": 18321446,
+        "exit_quote_verified": true,
+        "diagnostics": []
+      },
+      {
+        "slot": 481573110,
+        "index": 51,
+        "entry": 44,
+        "signature": "3o7ooZcVXAFuhHdDEPaiaUioSi5S9Q7VPmbbzTe1obQnSUZXN39hoqKFhGcEijURuoqMuinv4xcQjd6FzBVVxW1S",
+        "payer": "53mimeRgwtk67H3ZjXgYQ31BoHkQZhwi9Funjn5Ky79n",
+        "kind": "cycle",
+        "fee_lamports": 38120,
+        "payer_liquid_delta_lamports": 15909149495,
+        "venues": [
+          "damm",
+          "pump"
+        ],
+        "buy_pool": "7NinmCPAPtEmqQMWifkqGFDLb1fmNaaR11HgJuhEwUG6",
+        "known_to_graph": false,
+        "v19_pass": false,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 35,
+        "self_funding_proxy_lamports": 2005703898,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "route_unknown",
+          "vault_candidate_only"
+        ]
+      },
+      {
+        "slot": 481573110,
+        "index": 58,
+        "entry": 49,
+        "signature": "4vNyAMmaEN2kRWkoQWwCyxAL8UnXvTrq7oW9PfRS4x1yhwKbgupopJn2j1axhXLz9meS4Rp8kVTeXJheF19Ey1Zy",
+        "payer": "CzYQ2kFnBxsNEt9Zy34vQ3n5fSDhvA4o4XaTnq1rLvyr",
+        "kind": "cycle",
+        "fee_lamports": 28682,
+        "payer_liquid_delta_lamports": -22384,
+        "venues": [
+          "damm",
+          "pump"
+        ],
+        "buy_pool": "7NinmCPAPtEmqQMWifkqGFDLb1fmNaaR11HgJuhEwUG6",
+        "known_to_graph": false,
+        "v19_pass": false,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 40,
+        "self_funding_proxy_lamports": 3787857,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "route_unknown",
+          "vault_candidate_only",
+          "nonpositive_observed_change"
+        ]
+      },
+      {
+        "slot": 481573110,
+        "index": 61,
+        "entry": 52,
+        "signature": "5W5JrcaY2ztWQLBwA7jXT64aaW9UDFZYb6kCPw57ZAW7dZnvQZKKPj6SWu4f9w6GcYPwcGDstFsAzSvHxQhFUND3",
+        "payer": "Aet81p95mmuKjmMZPqDPmnupgU6RmQT3MmM4JojBEcst",
+        "kind": "cycle",
+        "fee_lamports": 25900,
+        "payer_liquid_delta_lamports": -20232,
+        "venues": [
+          "dlmm",
+          "pump"
+        ],
+        "buy_pool": "DEynDmZksQJKk7kgeEeBv1ncjmyRuFbJokSZUfNFzXF2",
+        "known_to_graph": false,
+        "v19_pass": false,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 43,
+        "self_funding_proxy_lamports": 28063,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "route_unknown",
+          "vault_candidate_only",
+          "nonpositive_observed_change"
+        ]
+      },
+      {
+        "slot": 481573110,
+        "index": 65,
+        "entry": 56,
+        "signature": "65icM99w223qALZUEFiBkD2Quj5PuDWsbCHgh8emR8VdchKGfH8hz6dvBfcqYZ2AD1fH1k68g4CbQSn8oHmpyxKE",
+        "payer": "CA59n4oZNMEdzRPJWjjVEN5SL2kvhkasRMP73SNYh6x4",
+        "kind": "cycle",
+        "fee_lamports": 22301,
+        "payer_liquid_delta_lamports": -22189,
+        "venues": [
+          "pro",
+          "pump"
+        ],
+        "buy_pool": "HSVdckaXPt8mtKj2KF5iZDkzCii7S1FfKUEeNvXyZ5rC",
+        "known_to_graph": true,
+        "v19_pass": true,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 47,
+        "self_funding_proxy_lamports": 22308,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "nonpositive_observed_change"
+        ]
+      },
+      {
+        "slot": 481573110,
+        "index": 70,
+        "entry": 61,
+        "signature": "5iGfV5bBfJZYggyWaLN78qtXRHPryNjx9yHVixcU45HubFsSJgmyUuVooCWD9pymgVkhtMujhCXLG9uFhhYjhAxE",
+        "payer": "BACKsEEY2z3fMk33h7jtEDnVdE3gsqAnP8U1QQsYoTki",
+        "kind": "cycle",
+        "fee_lamports": 19663,
+        "payer_liquid_delta_lamports": -19652,
+        "venues": [
+          "pro",
+          "pump"
+        ],
+        "buy_pool": "HSVdckaXPt8mtKj2KF5iZDkzCii7S1FfKUEeNvXyZ5rC",
+        "known_to_graph": true,
+        "v19_pass": true,
+        "prior_vault": true,
+        "extended_candidate": true,
+        "entry_gap": 52,
+        "self_funding_proxy_lamports": 19665,
+        "exit_quote_verified": true,
+        "diagnostics": [
+          "nonpositive_observed_change"
+        ]
+      }
+    ],
+    "caveat": "Retrospective detection only. Vault candidates do not prove fillable liquidity. Capital proxy excludes external credit lines. No execution or earnings implied."
+  },
+  "monthly": {
+    "wallet": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+    "mode": "monthly_scenario",
+    "days": 30,
+    "included_days": 30,
+    "signatures": 694809,
+    "failed_signatures": 429282,
+    "withdrawal_share": 1.0,
+    "period_swept_krw": 735727683,
+    "period_inventory_change_krw": 97564,
+    "external_capital_krw": 0,
+    "costs_krw": 0,
+    "estimate_krw": 735825247,
+    "average_day_krw": 24527508,
+    "median_day_before_external_costs_krw": 20422433,
+    "excluded_top_days": [],
+    "series": [
+      {
+        "day": "2026-11-30",
+        "signatures": 18232,
+        "failed": 12683,
+        "swept_krw": 17495021.6042903,
+        "inventory_krw": -95300.1197491096,
+        "estimated_krw": 17399721.48454119
+      },
+      {
+        "day": "2026-12-01",
+        "signatures": 20338,
+        "failed": 14577,
+        "swept_krw": 16440164.856911324,
+        "inventory_krw": -17851.856537393687,
+        "estimated_krw": 16422313.000373932
+      },
+      {
+        "day": "2026-12-02",
+        "signatures": 37796,
+        "failed": 26573,
+        "swept_krw": 29253810.794837527,
+        "inventory_krw": 539379.8012063274,
+        "estimated_krw": 29793190.596043855
+      },
+      {
+        "day": "2026-12-03",
+        "signatures": 29109,
+        "failed": 20832,
+        "swept_krw": 26614713.42659684,
+        "inventory_krw": 407964.44675727474,
+        "estimated_krw": 27022677.873354115
+      },
+      {
+        "day": "2026-12-04",
+        "signatures": 27038,
+        "failed": 19842,
+        "swept_krw": 15829157.592118612,
+        "inventory_krw": -120931.53938567948,
+        "estimated_krw": 15708226.052732931
+      },
+      {
+        "day": "2026-12-05",
+        "signatures": 47661,
+        "failed": 34812,
+        "swept_krw": 38995604.94458088,
+        "inventory_krw": -559309.841803164,
+        "estimated_krw": 38436295.10277772
+      },
+      {
+        "day": "2026-12-06",
+        "signatures": 20890,
+        "failed": 14309,
+        "swept_krw": 15479330.70108689,
+        "inventory_krw": -969562.8657338886,
+        "estimated_krw": 14509767.835353002
+      },
+      {
+        "day": "2026-12-07",
+        "signatures": 18331,
+        "failed": 12148,
+        "swept_krw": 14365386.693429042,
+        "inventory_krw": 1160162.2416121613,
+        "estimated_krw": 15525548.935041204
+      },
+      {
+        "day": "2026-12-08",
+        "signatures": 13542,
+        "failed": 7962,
+        "swept_krw": 15859614.763111645,
+        "inventory_krw": 180766.08322565357,
+        "estimated_krw": 16040380.8463373
+      },
+      {
+        "day": "2026-12-09",
+        "signatures": 18929,
+        "failed": 11820,
+        "swept_krw": 15886662.597745901,
+        "inventory_krw": -162277.64895294397,
+        "estimated_krw": 15724384.948792957
+      },
+      {
+        "day": "2026-12-10",
+        "signatures": 17209,
+        "failed": 10490,
+        "swept_krw": 18511978.156821776,
+        "inventory_krw": -821429.9091459019,
+        "estimated_krw": 17690548.247675873
+      },
+      {
+        "day": "2026-12-11",
+        "signatures": 23721,
+        "failed": 14330,
+        "swept_krw": 43611159.55387959,
+        "inventory_krw": 805641.1711241122,
+        "estimated_krw": 44416800.7250037
+      },
+      {
+        "day": "2026-12-12",
+        "signatures": 29463,
+        "failed": 19476,
+        "swept_krw": 24767561.250225205,
+        "inventory_krw": -27397.693202990304,
+        "estimated_krw": 24740163.557022214
+      },
+      {
+        "day": "2026-12-13",
+        "signatures": 20612,
+        "failed": 13203,
+        "swept_krw": 17901709.739839073,
+        "inventory_krw": -558140.8675672174,
+        "estimated_krw": 17343568.87227186
+      },
+      {
+        "day": "2026-12-14",
+        "signatures": 23968,
+        "failed": 16504,
+        "swept_krw": 20851598.854464583,
+        "inventory_krw": 361036.3183830555,
+        "estimated_krw": 21212635.17284764
+      },
+      {
+        "day": "2026-12-15",
+        "signatures": 25739,
+        "failed": 16246,
+        "swept_krw": 59431584.73880297,
+        "inventory_krw": -235204.24319056788,
+        "estimated_krw": 59196380.4956124
+      },
+      {
+        "day": "2026-12-16",
+        "signatures": 30345,
+        "failed": 18903,
+        "swept_krw": 44319474.13493853,
+        "inventory_krw": 130651.61175320411,
+        "estimated_krw": 44450125.74669173
+      },
+      {
+        "day": "2026-12-17",
+        "signatures": 25726,
+        "failed": 14547,
+        "swept_krw": 36292928.677947275,
+        "inventory_krw": 259744.68554678748,
+        "estimated_krw": 36552673.36349406
+      },
+      {
+        "day": "2026-12-18",
+        "signatures": 20935,
+        "failed": 12144,
+        "swept_krw": 18378084.084833153,
+        "inventory_krw": -123316.02439980762,
+        "estimated_krw": 18254768.060433347
+      },
+      {
+        "day": "2026-12-19",
+        "signatures": 16838,
+        "failed": 8840,
+        "swept_krw": 14997056.629092637,
+        "inventory_krw": -73564.98021625332,
+        "estimated_krw": 14923491.648876386
+      },
+      {
+        "day": "2026-12-20",
+        "signatures": 14887,
+        "failed": 6673,
+        "swept_krw": 12858754.293288728,
+        "inventory_krw": -42985.78207661955,
+        "estimated_krw": 12815768.511212109
+      },
+      {
+        "day": "2026-12-21",
+        "signatures": 18821,
+        "failed": 9712,
+        "swept_krw": 18753270.033166405,
+        "inventory_krw": -242788.1783378952,
+        "estimated_krw": 18510481.854828507
+      },
+      {
+        "day": "2026-12-22",
+        "signatures": 28206,
+        "failed": 15064,
+        "swept_krw": 43404551.425785996,
+        "inventory_krw": 672201.6105557088,
+        "estimated_krw": 44076753.036341704
+      },
+      {
+        "day": "2026-12-23",
+        "signatures": 26715,
+        "failed": 13712,
+        "swept_krw": 27959151.79992202,
+        "inventory_krw": 9119.225408480908,
+        "estimated_krw": 27968271.025330503
+      },
+      {
+        "day": "2026-12-24",
+        "signatures": 24522,
+        "failed": 13064,
+        "swept_krw": 28603214.329990145,
+        "inventory_krw": -649246.842940447,
+        "estimated_krw": 27953967.4870497
+      },
+      {
+        "day": "2026-12-25",
+        "signatures": 15614,
+        "failed": 7786,
+        "swept_krw": 22877370.20311219,
+        "inventory_krw": 125644.59024706972,
+        "estimated_krw": 23003014.793359257
+      },
+      {
+        "day": "2026-12-26",
+        "signatures": 17543,
+        "failed": 8635,
+        "swept_krw": 24033417.355724074,
+        "inventory_krw": -175110.98718761597,
+        "estimated_krw": 23858306.368536457
+      },
+      {
+        "day": "2026-12-27",
+        "signatures": 12542,
+        "failed": 6851,
+        "swept_krw": 10569183.311344026,
+        "inventory_krw": 325815.3552349338,
+        "estimated_krw": 10894998.66657896
+      },
+      {
+        "day": "2026-12-28",
+        "signatures": 22682,
+        "failed": 12508,
+        "swept_krw": 21503915.603386827,
+        "inventory_krw": 243876.92897328123,
+        "estimated_krw": 21747792.532360107
+      },
+      {
+        "day": "2026-12-29",
+        "signatures": 26855,
+        "failed": 15036,
+        "swept_krw": 19882251.143399123,
+        "inventory_krw": -250020.57742322833,
+        "estimated_krw": 19632230.565975897
+      }
+    ],
+    "caveat": "KST. Sweeps and inventory repriced from hourly archive and account boundaries. Secondary account corrections applied on final day. Excludes market revaluation. Not verified personal profit. Exclusion unit is days, not trades."
+  },
+  "trigger": {
+    "slot": 481573110,
+    "index": 10,
+    "entry": 9,
+    "signature": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+    "payer": "6DQAGJT7VZPVBsuG4kn3AvpyHCEi7B2RFFvMZdbqQqqP",
+    "kind": "swap",
+    "fee_lamports": 11689,
+    "payer_liquid_delta_lamports": -2510024629232,
+    "venues": [
+      "pump"
+    ],
+    "pool": "H9kmtgWJ8h9dJ4SXwfvhYbHMWc9SZmUNRvuRgLuKAPhS",
+    "effective_multiple": 172.19673184989125,
+    "relative_vault_move": 10.00211778423221,
+    "same_entry": true
+  },
+  "retries": {
+    "attempts": 31,
+    "failed": 31,
+    "failure_cost_lamports": 179698,
+    "median_failed_fee": 5828,
+    "first": {
+      "slot": 481573100,
+      "index": 372,
+      "entry": null,
+      "signature": "5hhGceKsHFnkzMd1NdD8jXxV7mJpecccFFKK2QgckaSrCtsoqA7ZJR7dBiurjxRp9i3oS7UoUJ1kraHLaLNbHFmQ",
+      "payer": "4pSHYthWmXkcVvRAaTi3ggY1KRKUtBxR8V4rNHimks4N",
+      "kind": "failed",
+      "fee_lamports": 5828,
+      "payer_liquid_delta_lamports": -5828,
+      "venues": []
+    },
+    "last": {
+      "slot": 481573109,
+      "index": 224,
+      "entry": null,
+      "signature": "3XstK6fvjtVzWEQhP8RSznw33KxkXmVD63M8AnxC1jVwsGyFVmW5rEXGPvrW8Ws9VPpMjGqNwmVGW42PmZLNCKVz",
+      "payer": "4pSHYthWmXkcVvRAaTi3ggY1KRKUtBxR8V4rNHimks4N",
+      "kind": "failed",
+      "fee_lamports": 5188,
+      "payer_liquid_delta_lamports": -5188,
+      "venues": []
+    },
+    "evidence": "Same payer and mint reference, not guaranteed identical intention."
+  },
+  "transfers": {
+    "source": "MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X",
+    "intermediary": "ForJStzZTerircvt5o3wwfLRSSAigTTLPktFeVZMGmuv",
+    "deposits": 668,
+    "deposited_lamports": 9114422462851,
+    "forwarded_groups": 650,
+    "forwarded_lamports": 9114417736196,
+    "median_lag_seconds": 135.5,
+    "recipients": {
+      "8JUEoHNMbWM4eegcMvx6ZQJt3V3fbo8JNjpWiCtJgxfF": 1108972190237,
+      "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE": 960362407431
+    },
+    "examples": [
+      {
+        "first_deposit": "3apycB1o8K6ndCMgeZPK5pNM9WQ8YjCjAnrgo8hSHS46KGLMJpMYjSaWdGMrREE2RG9CsqvWtHrpmGtkpVkQv2uA",
+        "last_deposit": "3apycB1o8K6ndCMgeZPK5pNM9WQ8YjCjAnrgo8hSHS46KGLMJpMYjSaWdGMrREE2RG9CsqvWtHrpmGtkpVkQv2uA",
+        "deposit_day": "2026-11-30",
+        "in_window": "1",
+        "n": "1",
+        "deposits_sol": "10.060680785",
+        "other_lamports": "0",
+        "first_kst": "2026-11-30T02:08:18+09:00",
+        "last_kst": "2026-11-30T02:08:18+09:00",
+        "dest_kst": "2026-11-30T02:08:25+09:00",
+        "lag": "7",
+        "outbound": "2Lfbu5TgeUpqEa7bwGfQ8yFoy2Qgw5qZ3NhEpYZm8dgfyeeLcchHtF1yYy9WN1Yb9C3LGpYZbixRRhbxbwtAxRU9",
+        "recipient": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE",
+        "label": "Coinbase 4",
+        "sent_sol": "10.060672786",
+        "forward_fee": "8000",
+        "residue_lamports": "-1",
+        "queued_lamports": "0",
+        "linked": "1"
+      },
+      {
+        "first_deposit": "5UXxyH83S3Mw6otet7yKZsKhorcivaqYjxbXakTtjhhrhhzTL99jWdny5swFqBZivPTMbh3QbiaD7c2iDNbCT2jd",
+        "last_deposit": "5UXxyH83S3Mw6otet7yKZsKhorcivaqYjxbXakTtjhhrhhzTL99jWdny5swFqBZivPTMbh3QbiaD7c2iDNbCT2jd",
+        "deposit_day": "2026-11-30",
+        "in_window": "1",
+        "n": "1",
+        "deposits_sol": "12.155562112",
+        "other_lamports": "0",
+        "first_kst": "2026-11-30T04:36:09+09:00",
+        "last_kst": "2026-11-30T04:36:09+09:00",
+        "dest_kst": "2026-11-30T04:38:02+09:00",
+        "lag": "113",
+        "outbound": "5wcfGq7eAoJr1weANZo7HAVYSXqjo5beFQM7nJA7hJ5geeLh1wRCRb3cUygPpxC3qRprwMaioi13DUJXBX4j34ZD",
+        "recipient": "9obNtb5GyUegcs3a1CbBkLuc5hEWynWfJC6gjz5uWQkE",
+        "label": "Coinbase 4",
+        "sent_sol": "12.155554112",
+        "forward_fee": "8000",
+        "residue_lamports": "0",
+        "queued_lamports": "0",
+        "linked": "1"
+      }
+    ],
+    "caveat": "Archive matching by deposit day. Grouped transfers can cross boundaries. Labels do not establish ownership or purpose."
+  },
+  "costs": {
+    "signature": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+    "total_network_lamports": 25000005000,
+    "priority_lamports": 25000000000,
+    "non_priority_lamports": 5000,
+    "compute_used": 531876,
+    "compute_limit": 642500,
+    "payer_sol_outflows": [],
+    "payer_net_lamports": 476903791474,
+    "includes_network_fee": true,
+    "fee_rank_in_slot": 1,
+    "note": "SOL transfers can be capital movements, rent or other payments. Their purpose is unknown."
+  },
+  "exit_quote": {
+    "token_atoms": 1770996759122,
+    "input_lamports": 6281838844,
+    "sale_lamports": 508185635318,
+    "network_lamports": 25000005000,
+    "other_net_debit_lamports": 0,
+    "scenario_liquid_lamports": 476903791474,
+    "observed_liquid_lamports": 476903791474,
+    "exit_quote_verified": true,
+    "observed_exit_lamports": 508185635318,
+    "note": "Entry is an observed vault delta or user input. Other debit is the observed residual held fixed. No hypothetical DLMM fill, queue position or loan access assumed."
+  },
+  "withdrawals": {
+    "transfers": 668,
+    "observable_post_balances": 152,
+    "median_rounded_sol": 1400,
+    "within_tolerance": 146,
+    "minimum_lamports": 10000081515,
+    "caveat": "Concentration around a rounded median is evidence of a pattern only."
+  }
+}

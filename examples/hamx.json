@@ -1,0 +1,6 @@
+{
+  "trigger_signature": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+  "lookback_slots": 10,
+  "capital_lamports": 6250000000,
+  "delay_entries": 1
+}

@@ -1,0 +1,1513 @@
+[
+  {
+    "name": "dataset_status",
+    "description": "로컬 블록, 거래 상세, 엔트리, 별도 월간 서명의 범위 확인. 분석 전에 호출 권장.",
+    "inputSchema": {
+      "properties": {},
+      "title": "dataset_statusArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_wallet_pnl",
+    "description": "KST [start,end) 손익. Mriya 월간은 송금 귀속률에 따른 추정치. decoded는 캐시 내 SOL+WSOL 변화만 집계. 상위 제외 단위는 결과에 표시.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        },
+        "withdrawal_share": {
+          "default": 1.0,
+          "title": "Withdrawal Share",
+          "type": "number"
+        },
+        "capital_in_krw": {
+          "default": 0,
+          "title": "Capital In Krw",
+          "type": "number"
+        },
+        "costs_krw": {
+          "default": 0,
+          "title": "Costs Krw",
+          "type": "number"
+        },
+        "exclude_top_pct": {
+          "default": 0,
+          "title": "Exclude Top Pct",
+          "type": "number"
+        },
+        "mode": {
+          "default": "auto",
+          "title": "Mode",
+          "type": "string"
+        },
+        "sol_krw": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sol Krw"
+        }
+      },
+      "title": "analyze_wallet_pnlArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "trace_fund_flow",
+    "description": "아카이브 송금과 후속 이체 대조 또는 상세 표본의 시간순 SOL 전송 그래프 추적.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        },
+        "depth": {
+          "default": 2,
+          "title": "Depth",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "mode": {
+          "default": "auto",
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "trace_fund_flowArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "classify_transactions",
+    "description": "캐시에 상세 내역이 있는 거래만 순환·스왑·송금·실패로 분류.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 25,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "classify_transactionsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "get_wallet_statistics",
+    "description": "서명 전수의 실행 성공률과 상세 표본의 순환 거래 양수 비율, 실패 비용을 별도 집계.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        }
+      },
+      "title": "get_wallet_statisticsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "detect_withdrawal_pattern",
+    "description": "송금 반복 대상과 송금 후 잔액 집중도를 계산. 인출 목적은 확정하지 않음.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        },
+        "tolerance_sol": {
+          "default": 0.01,
+          "title": "Tolerance Sol",
+          "type": "number"
+        },
+        "mode": {
+          "default": "auto",
+          "title": "Mode",
+          "type": "string"
+        }
+      },
+      "title": "detect_withdrawal_patternArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "list_signatures",
+    "description": "Mriya 월간 서명 검색. 상세 원장이 없는 결과는 sync_transaction으로 별도 조회 가능.",
+    "inputSchema": {
+      "properties": {
+        "start": {
+          "default": "",
+          "title": "Start",
+          "type": "string"
+        },
+        "end": {
+          "default": "",
+          "title": "End",
+          "type": "string"
+        },
+        "success": {
+          "anyOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Success"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 25,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "list_signaturesArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "decode_transaction",
+    "description": "서명별 실제 잔액 변화, 스왑, 전송, 프로그램, 수수료를 원자 단위로 반환.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "title": "decode_transactionArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "find_trigger_transaction",
+    "description": "같은 풀에 앞서 반대 방향으로 영향을 준 거래 중 충격이 가장 큰 후보 탐색.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        },
+        "lookback_slots": {
+          "default": 1,
+          "title": "Lookback Slots",
+          "type": "integer"
+        }
+      },
+      "title": "find_trigger_transactionArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_slot",
+    "description": "전체 슬롯 통계와 거래 순서를 페이지로 조회. index는 0부터 시작.",
+    "inputSchema": {
+      "properties": {
+        "slot": {
+          "default": 481573110,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 25,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "mint": {
+          "default": "",
+          "title": "Mint",
+          "type": "string"
+        }
+      },
+      "title": "analyze_slotArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_entry_order",
+    "description": "원장 엔트리별 순서와 증거를 반환. 엔트리 자료가 없으면 순서를 추정하지 않음.",
+    "inputSchema": {
+      "properties": {
+        "slot": {
+          "default": 481573110,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "entry": {
+          "default": 9,
+          "title": "Entry",
+          "type": "integer"
+        }
+      },
+      "title": "analyze_entry_orderArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "reconstruct_pool_state",
+    "description": "스왑 전후 금고 잔액 및 지원되는 PumpSwap의 유효 가격 배수 조회.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+          "title": "Signature",
+          "type": "string"
+        },
+        "pool": {
+          "default": "",
+          "title": "Pool",
+          "type": "string"
+        }
+      },
+      "title": "reconstruct_pool_stateArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "find_competing_bots",
+    "description": "원인 거래 이후 같은 슬롯·같은 풀에서 반대 방향으로 체결한 순환 거래 조사.",
+    "inputSchema": {
+      "properties": {
+        "trigger_signature": {
+          "default": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+          "title": "Trigger Signature",
+          "type": "string"
+        }
+      },
+      "title": "find_competing_botsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_execution_cost",
+    "description": "네트워크 수수료를 분해하고 별도 SOL 지급을 표시. 잔액에서 중복 차감하지 않음.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "title": "analyze_execution_costArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "detect_bot_strategy",
+    "description": "관측된 프로그램·경로·실패를 근거로 전략 가설 제시. 비공개 거래 경로는 미확정.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "prism",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        }
+      },
+      "title": "detect_bot_strategyArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_retry_pattern",
+    "description": "해당 민트를 참조한 동일 지불자의 선행 시도와 실패 수수료 집계.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "prism",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "mint": {
+          "default": "HAMX",
+          "title": "Mint",
+          "type": "string"
+        },
+        "slot": {
+          "default": 481573110,
+          "title": "Slot",
+          "type": "integer"
+        },
+        "before_index": {
+          "default": 18,
+          "title": "Before Index",
+          "type": "integer"
+        },
+        "lookback_slots": {
+          "default": 10,
+          "title": "Lookback Slots",
+          "type": "integer"
+        }
+      },
+      "title": "analyze_retry_patternArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_program_usage",
+    "description": "프로그램별 호출 거래 수와 최상위 호출을 구분.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "prism",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        }
+      },
+      "title": "analyze_program_usageArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "analyze_fee_strategy",
+    "description": "비용 분포와 양수 순환 거래의 수수료 부담률을 계산.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "default": "mriya",
+          "title": "Wallet",
+          "type": "string"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        }
+      },
+      "title": "analyze_fee_strategyArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "compare_bots",
+    "description": "동일 기간 지불자별 경로, 수수료 및 순환 거래 변화액 비교.",
+    "inputSchema": {
+      "properties": {
+        "wallets": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Wallets"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        }
+      },
+      "title": "compare_botsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "detect_capital_source",
+    "description": "동일 거래에서 같은 두 계정 사이 왕복한 자금과 상환 차액을 탐색.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        }
+      },
+      "title": "detect_capital_sourceArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "rank_bots",
+    "description": "캐시 표본에서 순환 거래의 SOL·WSOL 변화액에서 실패 비용을 뺀 값으로 지불자 정렬.",
+    "inputSchema": {
+      "properties": {
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "min_cycles": {
+          "default": 1,
+          "title": "Min Cycles",
+          "type": "integer"
+        }
+      },
+      "title": "rank_botsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "replay_slot",
+    "description": "원인 거래까지 B형 v19를 실행한 뒤 미래 체결을 별도 정답으로 사용해 사전 후보 포착률 비교.",
+    "inputSchema": {
+      "properties": {
+        "trigger_signature": {
+          "default": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+          "title": "Trigger Signature",
+          "type": "string"
+        },
+        "lookback_slots": {
+          "default": 10,
+          "title": "Lookback Slots",
+          "type": "integer"
+        },
+        "capital_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital Lamports"
+        },
+        "min_payers": {
+          "default": 2,
+          "title": "Min Payers",
+          "type": "integer"
+        },
+        "delay_entries": {
+          "default": 1,
+          "title": "Delay Entries",
+          "type": "integer"
+        },
+        "slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Slot"
+        },
+        "trigger_index": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Index"
+        }
+      },
+      "title": "replay_slotArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "discover_pools",
+    "description": "기준 슬롯 직전까지의 스왑 풀과 복수 지불자가 참조한 비활성 금고 후보를 구분.",
+    "inputSchema": {
+      "properties": {
+        "mint": {
+          "default": "HAMX",
+          "title": "Mint",
+          "type": "string"
+        },
+        "before_slot": {
+          "default": 481573110,
+          "title": "Before Slot",
+          "type": "integer"
+        },
+        "lookback_slots": {
+          "default": 10,
+          "title": "Lookback Slots",
+          "type": "integer"
+        },
+        "min_payers": {
+          "default": 2,
+          "title": "Min Payers",
+          "type": "integer"
+        },
+        "limit": {
+          "default": 40,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "discover_poolsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "simulate_arbitrage",
+    "description": "관측 매수와 PumpSwap 매도 호가를 정수로 재계산. 가정 변경 시 매수 금액과 수량을 함께 입력.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        },
+        "token_atoms": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Token Atoms"
+        },
+        "input_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Input Lamports"
+        },
+        "fee_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fee Lamports"
+        }
+      },
+      "title": "simulate_arbitrageArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "simulate_cpmm",
+    "description": "상수곱 풀만 지원하는 별도 가상 경로. 각 쌍은 입력·출력 준비금이고 마지막 토큰은 시작 토큰과 같아야 함.",
+    "inputSchema": {
+      "properties": {
+        "input_atoms": {
+          "title": "Input Atoms",
+          "type": "integer"
+        },
+        "reserves": {
+          "items": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "title": "Reserves",
+          "type": "array"
+        },
+        "fees_bps": {
+          "items": {
+            "type": "integer"
+          },
+          "title": "Fees Bps",
+          "type": "array"
+        },
+        "network_atoms": {
+          "default": 0,
+          "title": "Network Atoms",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "input_atoms",
+        "reserves",
+        "fees_bps"
+      ],
+      "title": "simulate_cpmmArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "backtest_strategy",
+    "description": "여러 사건을 같은 조건으로 재생. 사전 후보 포착과 사후 조건을 통과한 관측 거래를 별도 집계.",
+    "inputSchema": {
+      "properties": {
+        "trigger_signatures": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Signatures"
+        },
+        "capital_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital Lamports"
+        },
+        "lookback_slots": {
+          "default": 10,
+          "title": "Lookback Slots",
+          "type": "integer"
+        },
+        "min_payers": {
+          "default": 2,
+          "title": "Min Payers",
+          "type": "integer"
+        },
+        "delay_entries": {
+          "default": 1,
+          "title": "Delay Entries",
+          "type": "integer"
+        },
+        "version": {
+          "default": "extended",
+          "title": "Version",
+          "type": "string"
+        },
+        "failure_budget_lamports": {
+          "default": 0,
+          "title": "Failure Budget Lamports",
+          "type": "integer"
+        }
+      },
+      "title": "backtest_strategyArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "compare_strategy_versions",
+    "description": "동일 사건에서 기존 v19와 금고 후보 확장 버전의 포착 및 필터 결과 비교.",
+    "inputSchema": {
+      "properties": {
+        "trigger_signatures": {
+          "anyOf": [
+            {
+              "items": {
+                "type": "string"
+              },
+              "type": "array"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Trigger Signatures"
+        },
+        "capital_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital Lamports"
+        },
+        "delay_entries": {
+          "default": 1,
+          "title": "Delay Entries",
+          "type": "integer"
+        }
+      },
+      "title": "compare_strategy_versionsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "diagnose_missed_opportunity",
+    "description": "거래별 후보 누락·예산·엔트리 간격·관측 손익·매도 검산 상태 분해.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "default": "42FS3eks1d6XTnLAzffEuP4sxEyBMuq6ymA4CGM2aUquMqSU8FiLBaMvroBzmaj6g2WJkfNU6HzUrg5jhA3eKogM",
+          "title": "Signature",
+          "type": "string"
+        },
+        "trigger_signature": {
+          "default": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+          "title": "Trigger Signature",
+          "type": "string"
+        },
+        "capital_lamports": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Capital Lamports"
+        },
+        "delay_entries": {
+          "default": 1,
+          "title": "Delay Entries",
+          "type": "integer"
+        }
+      },
+      "title": "diagnose_missed_opportunityArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "find_price_shocks",
+    "description": "지원되는 PumpSwap 이벤트의 유효 가격 상승·하락 배수를 검색.",
+    "inputSchema": {
+      "properties": {
+        "mint": {
+          "default": "",
+          "title": "Mint",
+          "type": "string"
+        },
+        "min_multiple": {
+          "default": 5,
+          "title": "Min Multiple",
+          "type": "number"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        },
+        "limit": {
+          "default": 25,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "find_price_shocksArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "find_arbitrage_events",
+    "description": "경로가 시작 민트로 돌아오는 거래를 SOL·WSOL 순변화 순으로 정렬.",
+    "inputSchema": {
+      "properties": {
+        "mint": {
+          "default": "",
+          "title": "Mint",
+          "type": "string"
+        },
+        "min_net_lamports": {
+          "default": 1,
+          "title": "Min Net Lamports",
+          "type": "integer"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        },
+        "limit": {
+          "default": 25,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "offset": {
+          "default": 0,
+          "title": "Offset",
+          "type": "integer"
+        }
+      },
+      "title": "find_arbitrage_eventsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "find_remaining_opportunities",
+    "description": "최초 순환 거래 후 실제 발생한 후속 거래만 집계. 미체결 가능 수익은 추정하지 않음.",
+    "inputSchema": {
+      "properties": {
+        "trigger_signature": {
+          "default": "HXn8QtUYHEgwMnHyq2ZLxACJxshgxP7mWptfuBDdYCVx7C6fiAaU6xg9iqAPVd5MxRLEJ11Y85NHEcLbjXAWhPT",
+          "title": "Trigger Signature",
+          "type": "string"
+        },
+        "min_net_lamports": {
+          "default": 1,
+          "title": "Min Net Lamports",
+          "type": "integer"
+        }
+      },
+      "title": "find_remaining_opportunitiesArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "rank_candidate_pools",
+    "description": "과거 양수 순환 거래 동반 횟수와 독립 슬롯 수로 감시 후보 풀 순위 지정.",
+    "inputSchema": {
+      "properties": {
+        "mint": {
+          "default": "",
+          "title": "Mint",
+          "type": "string"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        },
+        "limit": {
+          "default": 20,
+          "title": "Limit",
+          "type": "integer"
+        }
+      },
+      "title": "rank_candidate_poolsArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "measure_opportunity_frequency",
+    "description": "측정 가능한 블록 기준 충격 빈도와 후속 양수 순환 거래 동반 비율. 일평균 외삽 금지.",
+    "inputSchema": {
+      "properties": {
+        "mint": {
+          "default": "",
+          "title": "Mint",
+          "type": "string"
+        },
+        "min_multiple": {
+          "default": 5,
+          "title": "Min Multiple",
+          "type": "number"
+        },
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        }
+      },
+      "title": "measure_opportunity_frequencyArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "calculate_break_even",
+    "description": "성공 시 순액·실패비·고정비를 반영한 최소 성공 횟수 및 선택적 기대값 시나리오.",
+    "inputSchema": {
+      "properties": {
+        "success_net_lamports": {
+          "title": "Success Net Lamports",
+          "type": "integer"
+        },
+        "failure_cost_lamports": {
+          "title": "Failure Cost Lamports",
+          "type": "integer"
+        },
+        "attempts": {
+          "title": "Attempts",
+          "type": "integer"
+        },
+        "sol_krw": {
+          "title": "Sol Krw",
+          "type": "number"
+        },
+        "fixed_krw": {
+          "default": 0,
+          "title": "Fixed Krw",
+          "type": "number"
+        },
+        "success_probability": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Success Probability"
+        }
+      },
+      "required": [
+        "success_net_lamports",
+        "failure_cost_lamports",
+        "attempts",
+        "sol_krw"
+      ],
+      "title": "calculate_break_evenArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "estimate_infrastructure",
+    "description": "입력한 VPS·RPC·스트림 요금, 초과량, 세금 및 운용자금으로 월 비용과 첫 달 필요액 계산.",
+    "inputSchema": {
+      "properties": {
+        "usd_krw": {
+          "title": "Usd Krw",
+          "type": "number"
+        },
+        "vps_usd": {
+          "title": "Vps Usd",
+          "type": "number"
+        },
+        "rpc_usd": {
+          "title": "Rpc Usd",
+          "type": "number"
+        },
+        "stream_usd": {
+          "default": 0,
+          "title": "Stream Usd",
+          "type": "number"
+        },
+        "other_krw": {
+          "default": 0,
+          "title": "Other Krw",
+          "type": "number"
+        },
+        "monthly_units": {
+          "default": 0,
+          "title": "Monthly Units",
+          "type": "number"
+        },
+        "included_units": {
+          "default": 0,
+          "title": "Included Units",
+          "type": "number"
+        },
+        "overage_usd_per_unit": {
+          "default": 0,
+          "title": "Overage Usd Per Unit",
+          "type": "number"
+        },
+        "tax_rate": {
+          "default": 0,
+          "title": "Tax Rate",
+          "type": "number"
+        },
+        "setup_krw": {
+          "default": 0,
+          "title": "Setup Krw",
+          "type": "number"
+        },
+        "capital_krw": {
+          "default": 0,
+          "title": "Capital Krw",
+          "type": "number"
+        },
+        "monthly_budget_krw": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Monthly Budget Krw"
+        }
+      },
+      "required": [
+        "usd_krw",
+        "vps_usd",
+        "rpc_usd"
+      ],
+      "title": "estimate_infrastructureArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "screen_replay_candidates",
+    "description": "예산 예시 50만원·월 20만원으로 캐시 상위 지불자와 가격 급변 사건을 교차 분석. 가격 미입력 시 사건 시점 보관 시세 사용.",
+    "inputSchema": {
+      "properties": {
+        "start_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Start Slot"
+        },
+        "end_slot": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "End Slot"
+        },
+        "top_n": {
+          "default": 20,
+          "title": "Top N",
+          "type": "integer"
+        },
+        "capital_krw": {
+          "default": 500000,
+          "title": "Capital Krw",
+          "type": "integer"
+        },
+        "monthly_budget_krw": {
+          "default": 200000,
+          "title": "Monthly Budget Krw",
+          "type": "integer"
+        },
+        "sol_krw": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Sol Krw"
+        },
+        "monthly_cost_krw": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Monthly Cost Krw"
+        },
+        "min_multiple": {
+          "default": 5,
+          "title": "Min Multiple",
+          "type": "number"
+        },
+        "delay_entries": {
+          "default": 1,
+          "title": "Delay Entries",
+          "type": "integer"
+        },
+        "lookback_slots": {
+          "default": 10,
+          "title": "Lookback Slots",
+          "type": "integer"
+        }
+      },
+      "title": "screen_replay_candidatesArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "rpc_health",
+    "description": "설정된 RPC에 공개 getSlot 조회. 키와 URL은 반환하지 않음.",
+    "inputSchema": {
+      "properties": {},
+      "title": "rpc_healthArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "sync_transaction",
+    "description": "서명을 공개 RPC에서 읽어 캐시. 선택적으로 별도 RPC로 잔액과 수수료 대조.",
+    "inputSchema": {
+      "properties": {
+        "signature": {
+          "title": "Signature",
+          "type": "string"
+        },
+        "cross_check": {
+          "default": false,
+          "title": "Cross Check",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "signature"
+      ],
+      "title": "sync_transactionArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "sync_blocks",
+    "description": "캐시에 없는 확정 슬롯을 순차적으로 수집. 한 요청에 최대 32개, 저장된 엔트리 보존.",
+    "inputSchema": {
+      "properties": {
+        "start_slot": {
+          "title": "Start Slot",
+          "type": "integer"
+        },
+        "count": {
+          "default": 1,
+          "title": "Count",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "start_slot"
+      ],
+      "title": "sync_blocksArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "sync_wallet",
+    "description": "공개 주소의 최근 서명 한 페이지와 거래 상세를 동기화. before로 이어서 조회.",
+    "inputSchema": {
+      "properties": {
+        "wallet": {
+          "title": "Wallet",
+          "type": "string"
+        },
+        "limit": {
+          "default": 10,
+          "title": "Limit",
+          "type": "integer"
+        },
+        "before": {
+          "default": "",
+          "title": "Before",
+          "type": "string"
+        }
+      },
+      "required": [
+        "wallet"
+      ],
+      "title": "sync_walletArguments",
+      "type": "object"
+    }
+  },
+  {
+    "name": "hourly_price",
+    "description": "정수 Unix 시간으로 보관 시세 조회. 선택한 경우 누락된 시간은 업비트 원화 60분봉에서 조회.",
+    "inputSchema": {
+      "properties": {
+        "timestamp": {
+          "title": "Timestamp",
+          "type": "integer"
+        },
+        "asset": {
+          "default": "SOL",
+          "title": "Asset",
+          "type": "string"
+        },
+        "allow_network": {
+          "default": false,
+          "title": "Allow Network",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "timestamp"
+      ],
+      "title": "hourly_priceArguments",
+      "type": "object"
+    }
+  }
+]
