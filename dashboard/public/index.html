@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c0d12"><title>Mriya — Solana 실시간 거래 분석</title>
+<link rel="stylesheet" href="live.css"><script defer src="live.js"></script>
+<meta name="description" content="Mriya의 솔라나 순환 거래 967건을 탐색하고, 개선 B형의 포착률과 자본금 조건을 비교하세요.">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="layout.css"><script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap navBar">
+<a class="brand" href="#overview"><img src="mark.svg" alt="" width="36" height="36">Mriya</a>
+<nav aria-label="주 메뉴">
+<a href="#overview" data-tab="overview"><i data-icon="grid"></i>대시보드</a>
+<a href="#live" data-tab="live"><span class="pulse"></span>실시간</a>
+<a href="#trades" data-tab="trades"><i data-icon="list"></i>거래 탐색기</a>
+<a href="#strategy" data-tab="strategy"><i data-icon="sliders"></i>전략 시뮬레이터</a>
+</nav>
+<div class="tools">
+<a class="gh" aria-label="GitHub 저장소 열기" href="https://github.com/jhoh-0v/blockchainMCP" target="_blank" rel="noopener"><i data-icon="github"></i><span>GitHub</span></a>
+<span class="vline"></span>
+<label class="currency"><i data-icon="sol" id="coin"></i><select aria-label="표시 통화" id="currency"><option>SOL</option><option>KRW</option></select><i data-icon="down"></i></label>
+</div></div></header>
+<main class="wrap">
+<a class="livebar" id="livebar" href="#live"><span class="liveflag"><span class="pulse"></span><strong id="feedstate">원장 연결 중</strong></span><span id="brief">Mriya의 최신 확정 거래를 조회합니다.</span><span class="livego">실시간 내역</span></a>
+<section id="realtime" hidden aria-label="실시간 거래">
+<div class="pagehead"><div><div class="headtitle"><h1>실시간 거래</h1><span class="liveflag"><span class="pulse"></span><span id="liveState">연결 중</span></span></div>
+<div class="subtitle"><a target="_blank" rel="noopener" href="https://solscan.io/account/MriyaNN8TMp6qRWjfr723PK7xgQK7yCt7Kg2v2PQu7X">MriyaNN8…Pu7X</a><span class="vline"></span>Solana 메인넷 · <a href="https://solana.publicnode.com/" target="_blank" rel="noopener">PublicNode</a></div></div>
+<div class="actions"><button class="btn" id="pauseFeed">자동 갱신 중지</button><button class="btn primary" id="getFeed">지금 갱신</button></div></div>
+<div id="liveMessage" hidden role="status"></div>
+<div class="stats" id="counters"></div>
+<article class="panel streamChart"><div class="panelhead"><h2>거래 활동 <small>최근 15분 · 분당 건수</small></h2><span class="feedLegend"><b>성공</b><b>실패</b></span></div><div id="timeline"></div>
+<div class="liveTime"><span id="stamp">첫 수집 대기 중</span><span>화면에서 15초마다 확인 · 미접속 시 매시간 보충 · KST</span></div></article>
+<article class="panel tablePanel"><div class="tablehead"><div class="tblname"><h2>최신 거래</h2><span id="feedCount"></span></div><div class="filters"><label class="search"><input id="liveQ" type="search" aria-label="실시간 거래 검색" placeholder="서명 또는 슬롯 검색"></label><label class="select"><select id="liveFilter" aria-label="실시간 상태 필터"><option value="all">전체</option><option value="ok">성공</option><option value="failed">실패</option><option value="detail">상세 확인</option><option value="plus">1 SOL 이상 증가</option></select><span>⌄</span></label></div></div>
+<div class="tablewrap"><table id="liveTable"><thead><tr><th>확정 거래 시각</th><th>슬롯</th><th>거래 서명</th><th>상태</th><th>호출 거래소</th><th class="num">수수료 (SOL)</th><th class="num">SOL + WSOL 증감</th></tr></thead><tbody id="liveRows"></tbody></table></div>
+<p id="liveEmpty" class="liveNote">최근 거래를 확인하고 있습니다.</p><div class="liveNote">최근 100건을 표시합니다. 서명을 누르면 Solscan 원장이 열립니다. 조회 대기는 아직 금액을 확인하지 못한 거래입니다. 지갑 증감에는 수수료와 송금이 포함되며, 다른 토큰이 변한 거래는 별도로 표시합니다. 잔액 증감은 거래 수익과 다릅니다.</div></article>
+</section>
+<div id="past">
+<section class="pagehead">
+<div><div class="headtitle"><h1 id="title">Mriya 거래 분석</h1><button class="help" id="info" aria-label="데이터와 분석 기준 보기" title="분석 기준"><i data-icon="info"></i></button></div>
+<div class="subtitle"><button id="copyWallet" title="지갑 주소 복사"><span>MriyaNN8…Pu7X</span><i data-icon="copy"></i></button><span class="vline"></span><span id="scope">순수익 1 SOL 이상 순환 거래 표본</span></div></div>
+<div class="actions"><button id="dates" class="btn" aria-haspopup="dialog"><i data-icon="cal"></i><span id="range">2026.11.30 – 12.29</span><i data-icon="down"></i></button>
+<button id="export" class="btn primary"><i data-icon="download"></i><span>CSV 내보내기</span></button></div>
+</section>
+<div id="loading" role="status">거래 데이터를 불러오는 중입니다.</div>
+<section id="dashboard" hidden>
+<div id="stats" class="stats"></div>
+<div class="charts">
+<article class="panel trend">
+<div class="panelhead"><h2>순수익 추이 <small id="axisUnit">SOL</small></h2><div class="switch" id="mode"><button data-mode="daily" aria-pressed="true">일별</button><button data-mode="total" aria-pressed="false">누적</button></div></div>
+<div id="plot" role="group" tabindex="0" aria-label="날짜별 순수익. 좌우 키로 날짜를 바꾸고 Enter로 해당 날짜 거래를 봅니다."></div>
+</article>
+<article class="panel distribution"><div class="panelhead"><h2>매수 거래소 분포</h2><small>거래 수 기준</small></div><div id="pie"></div><div id="favRoute"></div></article>
+</div>
+</section>
+<section id="simulation" hidden>
+<div class="simgrid">
+<article class="panel controls"><div class="panelhead"><h2>거래 조건</h2><button class="action" id="resetSim"><i data-icon="reset"></i>초기화</button></div>
+<div class="simtype"><div id="version" class="switch"><button data-v="v19">기존 B형</button><button data-v="extended" aria-pressed="true">개선 B형</button></div></div>
+<div id="params"></div>
+<div class="quick"><button class="btn" id="raise">주문 상한을 자본금과 같게</button></div>
+</article>
+<article class="panel outcome"><div class="panelhead"><h2>단계별 통과 거래</h2><small>관측 규모 기준</small></div><div id="funnel"></div><div id="estimate"></div></article>
+</div>
+<p class="caution">선별한 수익 거래를 당시 가격과 순서대로 모두 체결했다고 가정합니다. 실패 비용과 추가 슬리피지는 반영하지 않았습니다. 실제 월 수익이나 성공 확률을 예측할 수 없습니다.</p>
+</section>
+<article class="panel tablePanel" hidden id="ledger">
+<div class="tablehead"><div class="tblname"><h2 id="tblname">거래 내역</h2><span id="count"></span></div>
+<div class="filters"><label class="search"><i data-icon="search"></i><input type="search" placeholder="서명, 슬롯, 거래소 검색" id="q" aria-label="거래 서명, 슬롯 또는 거래소 검색"><kbd>/</kbd></label>
+<label class="select"><i data-icon="filter"></i><select id="filter" aria-label="거래 필터"><option value="all">전체 거래</option><option value="budget">50만 원 이내</option><option value="test">전략 비교 가능</option><option value="extended">개선 B형 포착</option><option value="v19">기존 B형 포착</option><option value="match">조건부 후보</option></select><i data-icon="down"></i></label>
+</div></div>
+<div id="chips"></div>
+<div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+<div id="empty" hidden></div>
+<div class="pagination"><span id="showing"></span><div id="pages"></div></div>
+</article>
+</div>
+<footer><span>Solana Research MCP <span class="sep">·</span> 한국 시간 기준</span><div><button class="action" id="method">표본 분석 기준</button><a href="https://github.com/jhoh-0v/blockchainMCP/blob/main/reports/mriya_partial.md" target="_blank" rel="noopener">백테스트 보고서</a></div></footer>
+</main>
+<dialog id="dateDialog"><form id="dateForm"><div class="dialoghead"><h2>조회 기간</h2><button type="button" data-close aria-label="닫기"><i data-icon="x"></i></button></div>
+<div class="dates"><label>시작일<input id="start" type="date" required min="2026-11-30" max="2026-12-29"></label><label>종료일<input id="end" type="date" required min="2026-11-30" max="2026-12-29"></label></div>
+<div id="shortcuts"><button type="button" data-n="7">마지막 7일</button><button type="button" data-n="14">마지막 14일</button><button type="button" data-n="30">전체 30일</button></div>
+<p id="dateErr" role="alert"></p><button class="btn primary" type="submit">적용</button></form></dialog>
+<dialog id="detail" aria-labelledby="detailTitle"></dialog>
+<dialog id="about" aria-labelledby="aboutTitle">
+<div class="dialoghead"><h2 id="aboutTitle">데이터와 분석 기준</h2><button data-close aria-label="닫기"><i data-icon="x"></i></button></div>
+<div class="bodycopy"><h3>무슨 거래를 모았나요?</h3><p>2026년 11월 30일부터 12월 29일까지 한국 시간 기준으로 Mriya 지갑에서 확인한 순환 거래 967건입니다. 다른 토큰의 순변화 없이 SOL과 WSOL 합계가 네트워크 수수료 차감 후 1 SOL 이상 늘어난 거래만 담았습니다.</p>
+<p>고수익 거래부터 조사한 부분 표본입니다. 손실, 실패, 수집하지 못한 거래가 있어 합계는 지갑 전체의 월 손익과 다릅니다. 원화는 각 거래 시점의 시간별 가격으로 환산했습니다.</p>
+<h3>B형 포착률은 어떻게 계산하나요?</h3><p>직전 10슬롯, 반대 방향의 선행 거래, 지원하는 2단계 경로가 확인된 거래가 분모입니다. 개선형은 기존 v19 결과에 이전 슬롯에서 서로 다른 지불자 2명 이상이 참조한 금고 쌍을 추가합니다. 포착률은 실제 체결률과 다릅니다.</p>
+<h3>재현 가능성은 어떻게 검토하나요?</h3><p>선행 거래 이후 엔트리 간격, 원매수액과 비용을 합한 필요 자본, PumpSwap 매도 호가 검산, 주문 상한을 차례로 확인합니다. 엔트리는 블록 안의 기록 단위이며 실제 지연 시간과 다릅니다. 매수 금액을 줄였을 때의 체결가는 가정하지 않습니다.</p>
+<h3>자료 출처</h3><p><a href="https://sodae.io/mev/arbitrage" target="_blank" rel="noopener">Sodae</a> · <a href="https://docs.old-faithful.net/" target="_blank" rel="noopener">Old Faithful</a> · Solana 공개 RPC · <a href="https://github.com/jhoh-0v/blockchainMCP/blob/main/reports/mriya_cycles.csv" target="_blank" rel="noopener">거래별 데이터</a></p></div></dialog>
+<div id="toast" role="status"></div>
+</body></html>

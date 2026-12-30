@@ -1,0 +1,7 @@
+dist/
+*.sqlite*
+.env*
+.sites-runtime/
+node_modules/
+*.log
+.wrangler/

@@ -4,6 +4,27 @@
 
 [Mriya 부분 백테스트](reports/mriya_partial.md) · [순환 거래 967건](reports/mriya_cycles.csv) · [검토 후보 1,344건](reports/mriya_partial.csv) · [HAMX 분석](reports/analysis.md) · [근거 JSON](reports/evidence.json) · [자료 출처](NOTICE.md)
 
+## Mriya 실시간 대시보드
+
+[공개 대시보드 열기](https://mriya-solana-lab.playshock15.chatgpt.site/#live) · [대시보드 소스](dashboard/) · [거래 수집 및 MCP 서버](dashboard/worker/index.mjs)
+
+대시보드는 [PublicNode](https://solana.publicnode.com/)에서 Mriya의 Solana 확정 거래를 읽는다. 화면이 보이는 동안 15초마다 조회하며 최근 100건과 15분간의 성공·실패 건수를 표시한다. 거래 상세는 RPC 제한으로 늦어지거나 누락될 수 있다. SOL과 WSOL의 잔액 변화에는 수수료가 반영되며 다른 토큰의 가치는 포함되지 않는다. 과거 백테스트 967건은 별도 표본이다.
+
+저장소 루트에서 Node.js 24로 실행한다. 대시보드에는 Python 환경과 원본 아카이브가 필요 없다.
+
+```sh
+cd dashboard
+node build.mjs
+node dev.mjs --test
+node dev.mjs
+```
+
+[로컬 대시보드](http://127.0.0.1:48192/#live)를 열면 수집을 시작한다. 개발 서버는 메모리 SQLite를 사용하므로 종료하면 수집 내역이 사라진다. 소스를 수정한 뒤에는 빌드와 서버 실행을 다시 한다.
+
+대시보드의 `/mcp`는 읽기 전용 도구 `mriya_live`(최근 거래 수집·조회), `mriya_status`(수집 상태), `mriya_transaction`(저장된 서명 조회)을 제공한다. 아래의 Python MCP 서버는 독립적으로 실행된다.
+
+공개 사이트는 D1에 최근 7일간의 거래를 저장하고 미접속 시 매시간 보충하도록 예약했다. 저장소에는 운영 DB와 예약 설정이 포함되지 않는다. 별도 Sites 배포 시 [호스팅 설정](dashboard/.openai/hosting.json)의 프로젝트 ID를 교체하고, `DB` 바인딩에 [초기 스키마](dashboard/drizzle/0000_mriya.sql)를 적용한다. 미접속 시에도 수집하려면 `GET /api/live`를 호출하는 일정을 별도로 설정한다.
+
 ## Mriya 백테스트 읽기
 
 2026년 11월 30일부터 12월 29일까지의 공개 거래 중 일부를 검토했다. 직접 비교한 51건에서 기존 B형은 9건, 개선형은 36건을 후보로 포착했다. 자본금 50만 원, 최소 1엔트리 간격과 매도액 검산 조건을 통과한 2건 모두 기본 주문 상한 10만 원을 넘었다. 전체 기간의 기대 수익이나 실거래 성공률은 이 표본으로 추정할 수 없다.
